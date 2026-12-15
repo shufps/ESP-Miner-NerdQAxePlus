@@ -350,7 +350,9 @@ void OTP::saveSettings()
 
     Config::setOTPSecret(m_secretBase32.c_str());
     Config::setOTPEnabled(m_isEnabled);
-    Config::setOTPReplayState(0, 0);
+    // keep the used codes: PATCH /api/v2/otp saves right after its code was
+    // checked, which would make that code valid again (a new secret clears
+    // them in createNewQrCode())
     Config::flush();
 }
 
