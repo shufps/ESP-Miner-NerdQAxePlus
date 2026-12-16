@@ -301,6 +301,15 @@ const POOLS: PoolMeta[] = [
     faviconPath: '/icon.png'
   },
   {
+    id: 'solopool-eu',
+    name: 'solopool.eu',
+    // stratum host is a per-coin subdomain (e.g. bch.solopool.eu)
+    match: (h) => h === 'solopool.eu' || h.endsWith('.solopool.eu'),
+    quickLink: (a) => `https://solopool.eu/miner?address=${a}`,
+    faviconHost: 'solopool.eu',
+    faviconPath: '/favicon.svg',
+  },
+  {
     id: 'mining-dutch',
     name: 'mining-dutch.nl',
     // stratum host is a regional subdomain (e.g. europe.mining-dutch.nl);
